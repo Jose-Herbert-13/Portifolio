@@ -1,76 +1,74 @@
 import Image from "next/image";
+import { LuExternalLink, LuGithub } from "react-icons/lu";
+import { perfil } from "./perfil";
+
+const projetos = [
+  {
+    title: "MERO",
+    category: "Mapa interativo",
+    description: "Mapa interativo que ajuda estudantes a se orientar e localizar espaços no IFS Campus Lagarto.",
+    image: "/imgs/projeto_mero.png",
+    href: "https://mero.morea-ifs.org/",
+    tags: ["Next.js", "Leaflet"],
+  },
+  {
+    title: "Trancadura",
+    category: "Internet das Coisas",
+    description: "Sistema de controle de acesso que utiliza IoT para registrar entradas e simplificar a gestão de permissões.",
+    image: "/imgs/projeto_trancadura.png",
+    href: "https://trancadura.morea-ifs.org/",
+    tags: ["IoT", "Controle de acesso"],
+  },
+  {
+    title: "Estudos Fundamental",
+    category: "Educação",
+    description: "Aplicação educacional com exercícios interativos de língua portuguesa e matemática para estudantes do ensino fundamental.",
+    image: "/imgs/projeto_estudos_fundamental.png",
+    href: "https://estudos-fundamental.vercel.app/",
+    source: `${perfil.github}/estudos-fundamental`,
+    tags: ["TypeScript", "Educação"],
+  },
+];
 
 export default function Projetos() {
   return (
-    <section
-      id="projetos"
-      className="max-w-full bg-branco py-10 px-10 md:px-20 lg:px-30"
-    >
-      <div className="mb-10">
-        <p className="text-sm lg:text-base text-preto/60">
-          Trabalhos Selecionados
-        </p>
-        <h2 className="text-4xl lg:text-6xl font-bold">
-          Projetos em
-          <br />
-          <span className="italic text-roxo">Destaque</span>
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <ProjetoCard
-          href="https://mero.morea-ifs.org/"
-          image="/imgs/projeto_mero.png"
-          title="Mapa de Espaços e Representação de Orientação (MERO)"
-          description="MERO, um mapa interativo do IFS Campus Lagarto, desenvolvido com Next.js e Leaflet para facilitar a navegação dos alunos."
-        />
-
-        <ProjetoCard
-          href="https://trancadura.morea-ifs.org/"
-          image="/imgs/projeto_trancadura.png"
-          title="Trancadura"
-          description="Um substituto para o modelo tradicional de acesso por um ecossistema IoT seguro, rastreável e de baixo custo."
-        />
-
-        <ProjetoCard
-          href="https://estudos-fundamental.vercel.app/"
-          image="/imgs/projeto_estudos_fundamental.png"
-          title="Projeto Educacional"
-          description="Projeto educacional interativo com foco em Português e Matemática."
-        />
+    <section id="projetos" className="section projects" aria-labelledby="projetos-titulo">
+      <div className="shell">
+        <div className="section-heading" data-reveal>
+          <div>
+            <p className="eyebrow"><span className="pixel-mark" aria-hidden="true" /> Portfólio</p>
+            <h2 id="projetos-titulo">Projetos em destaque<span>.</span></h2>
+          </div>
+          <a className="text-link" href={perfil.github}><LuGithub aria-hidden="true" /> Outros projetos no GitHub</a>
+        </div>
+        <div className="project-grid">
+          {projetos.map((projeto) => (
+            <article className="project-card" data-reveal key={projeto.title}>
+              <div className="project-image">
+                <Image src={projeto.image} alt="" fill sizes="(max-width: 580px) 92vw, (max-width: 960px) 45vw, 360px" />
+              </div>
+              <div className="project-content">
+                <p className="project-category">{projeto.category}</p>
+                <h3>{projeto.title}</h3>
+                <p className="project-description">{projeto.description}</p>
+                <ul className="tags" aria-label="Tecnologias e temas">
+                  {projeto.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+                <div className="project-links">
+                  <a className="text-link" href={projeto.href} aria-label={`Visitar o projeto ${projeto.title}`}>
+                    <LuExternalLink aria-hidden="true" /> Visitar projeto
+                  </a>
+                  {projeto.source && (
+                    <a className="text-link" href={projeto.source} aria-label={`Código de ${projeto.title} no GitHub`}>
+                      <LuGithub aria-hidden="true" /> Código
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
-  );
-}
-
-function ProjetoCard({
-  href,
-  image,
-  title,
-  description,
-}: {
-  href: string;
-  image: string;
-  title: string;
-  description: string;
-}) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group bg-preto/5 rounded-xl overflow-hidden shadow-lg hover:scale-105 transition-transform"
-    >
-      <div className="relative w-full h-48">
-        <Image src={image} alt={title} fill className="object-cover" />
-      </div>
-
-      <div className="p-4">
-        <h3 className="text-2xl font-bold group-hover:text-roxo">
-          {title}
-        </h3>
-        <p className="text-preto/70 mt-2">{description}</p>
-      </div>
-    </a>
   );
 }

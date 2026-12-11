@@ -1,9 +1,10 @@
-export default function Footer() {
+export default function Footer({ homeHref = "" }: { homeHref?: string }) {
   return (
-    <footer className="bg-preto/10 py-6 text-center">
-      <p className="text-preto/60 text-sm">
-        &copy; {new Date().getFullYear()} José Herbert. Todos os direitos reservados.
-      </p>
+    <footer className="site-footer">
+      <div className="shell footer-content">
+        <p>© {new Date().getFullYear()} José Herbert</p>
+        <a className="text-link" href={`${homeHref}#home`}>Voltar ao início</a>
+      </div>
     </footer>
   );
 }

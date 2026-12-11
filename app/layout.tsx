@@ -1,34 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const description =
+  "Portfólio de José Herbert, desenvolvedor full stack em Sergipe. Atuação em desenvolvimento web e DevOps, com projetos nas áreas de IoT e educação.";
 
 export const metadata: Metadata = {
-  title: "<Herbert/> Portfolio",
-  description: "portfolio Acadêmico/Profissional by Herbert",
+  title: "José Herbert | Desenvolvedor Full Stack",
+  description,
+  openGraph: {
+    title: "José Herbert | Desenvolvedor Full Stack",
+    description,
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

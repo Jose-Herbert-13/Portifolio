@@ -1,0 +1,93 @@
+.page {
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.35rem;
+}
+
+.title {
+  margin: 0 0 .75rem;
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  letter-spacing: -.065em;
+}
+
+.name {
+  color: var(--accent);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.role, .panel p {
+  color: var(--muted);
+}
+
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-block: 1.65rem 1.75rem;
+  padding-block: .85rem;
+  border-block: 1px solid var(--line);
+  font-style: normal;
+}
+
+.contacts a {
+  min-height: 2rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+
+.columns[data-single-column="true"] { grid-template-columns: minmax(0, 1fr); }
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel {
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .15rem;
+  box-shadow: 3px 3px 0 #211842;
+}
+
+.panel h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  letter-spacing: -.035em;
+}
+
+.panel p {
+  max-width: 75ch;
+  overflow-wrap: anywhere;
+}
+
+.panel p + p { margin-top: .75rem; }
+.panel strong { color: var(--ink); }
+.fallback { margin-top: 1.75rem; }
+.fallback a { margin-block: .75rem; }
+
+.pdf {
+  display: block;
+  width: 100%;
+  height: min(75vh, 56rem);
+  margin-top: .5rem;
+  border: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
